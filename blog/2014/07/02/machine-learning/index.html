@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Even amongst practitioners, there is no truly well accepted definition for machine learning. So, I&#x27;m going to provide two...">
+  <title>What is machine learning? A simple introduction | Dr. Ash Booth</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
+
+  <!-- Prism.js for syntax highlighting -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="../../../../../css/style.css">
+</head>
+<body>
+
+  <!-- Subtle page decoration lines -->
+  <div class="page-lines"></div>
+
+  <!-- Binary background -->
+  <div class="binary-bg" id="binaryBg"></div>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="container">
+      <a href="/" class="logo">DR. ASH BOOTH</a>
+
+      <nav class="nav">
+        <a href="/">Home</a>
+        <a href="/about/">About</a>
+        <a href="/blog/" class="active">Blog</a>
+        <a href="/publications/">Publications</a>
+        <a href="/contact/">Contact</a>
+      </nav>
+
+      <button class="menu-toggle" aria-label="Toggle menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Post Content -->
+  <article class="post section">
+    <div class="container">
+      <header class="post-header">
+        <p class="label">Artificial Intelligence</p>
+        <h1>What is machine learning? A simple introduction</h1>
+        <p class="post-meta">July 02, 2014</p>
+      </header>
+
+      <div class="post-content">
+        Even amongst practitioners, there is no truly well accepted definition for machine learning. So, I'll provide two:
+<ul>
+ 	<li>Pioneer machine learning researcher Arthur Samuel defined machine learning as: “the field of study that gives computers the ability to learn without being explicitly programmed”. This definition is beautiful in its simplicity though lacks a little formality. So, with a little more structure,..</li>
+ 	<li>Tom Mitchell states that "a computer program is said to learn from experience E, with respect to some task T, and some performance measure P, if its performance on T as measured by P improves with experience E".</li>
+</ul>
+Let's reinforce the definitions with an example. A classic practical application is the email spam filter. The email program watches which emails the user does or does not mark as spam and, based on that, learns how to better filter future spam automatically. In the parlance of Tim Mitchell’s definition, classifying the emails as spam or not span is the task, T, watching the user label emails as spam or not spam is the experience, E, and the fraction emails correctly classified could be the perform measure, P.
+
+There are a great number of machine learning algorithms and, as such, they are often divided into three main types: supervised, unsupervised and reinforcement learning algorithms.
+<h2>Supervised Learning - machine learning with labels</h2>
+Before providing a definition, let’s start with an example. Imagine you want to predict the stopping distance for cars given the speed that the car is travelling. The graph below shows some data from the “<i>cars”</i> dataset in R.
+<div style="color: #000000;"><a href="/images/2014/07/distance-vs-speed.jpg"><img class="aligncenter size-full wp-image-349" src="/images/2014/07/distance-vs-speed.jpg" alt="distance vs speed" width="663" height="473" /></a></div>
+A supervised learning algorithm would allow us to use the data available to make a <i>general rule</i> for making  predictions about future distances for speeds that we have not yet witnessed. In our two-variable example, this is the well-know task of fitting a line to the data. Eyeballing the data, we could conceivably fit a linear model (red) or a polynomial model (blue) shown below.
+
+<a href="/images/2014/07/distance-vs-speed-LIN.jpg"><img class="alignleft wp-image-350" style="float: left; margin-right: 5px;" src="/images/2014/07/distance-vs-speed-LIN-300x214.jpg" alt="distance vs speed LIN" width="297" height="212" /></a><a href="/images/2014/07/distance-vs-speed-POL.jpg"><img class="alignleft wp-image-351" src="/images/2014/07/distance-vs-speed-POL-300x214.jpg" alt="distance vs speed POL" width="298" height="213" /></a>
+
+Fitting these models is an example of a supervised learning algorithm. The term supervised learning refers to the fact the algorithm requires a dataset for training that contain the "right" answers. That is to say, in our example, for every datapoint on the cars speed, we also had the corresponding data for the actual stopping distance.
+
+The cars example is also a case of a <strong>regression</strong> problem, where we are predicting a continuous valued output (the distance).
+
+Another type of supervised learning task is<b> classification</b>. Again, let's set the scene with an example.
+
+<a href="/images/2014/07/class2.jpg"><img class="alignleft size-full wp-image-367" src="/images/2014/07/class2.jpg" alt="class" width="644" height="440" /></a>
+
+The figure above shows data from the well-known <em>iris</em> database. It shows a scatter plot of the sepal length vs. petal length of a number of iris plants. The points are coloured by species. Here, the machine learning task is to predict the species given new petal and sepal measurements. Which species would you label the new data-point in black? What makes this a classification task is that the variable to be predicted (species) is discrete valued.
+<h2> Unsupervised Learning - machine learning without labels</h2>
+With unsupervised learning, the data contain no labels and the machine learning algorithm is tasked with finding structure in the data.
+
+One very common type of unsupervised learning is known as <em><strong>clustering</strong></em> and is used to for categorisation of google news. Each day, google algorithms crawl the web for news stories and use clustering algorithms to group similar stories together. Other pertinent examples of clustering include: organising computer clusters, social network analysis and market segmentation.
+
+There are a number of other unsupervised learning algorithms and indeed a number of other types of machine learning than we have not touched upon in this post. If you've found this page interesting and have been inspired to leaner more, I recommend the following books:
+<ul>
+ 	<li><a href="http://www.amazon.co.uk/Pattern-Recognition-Learning-Information-Statistics/dp/0387310738/ref=sr_1_7?s=books&ie=UTF8&qid=1404310619&sr=1-7&keywords=machine+learning">Pattern Recognition and Machine Learning</a> by Christopher Bishop.</li>
+ 	<li><a href="http://www.amazon.co.uk/Machine-Learning-Probabilistic-Perspective-Computation/dp/0262018020/ref=sr_1_1?s=books&ie=UTF8&qid=1404310619&sr=1-1&keywords=machine+learning">Machine Learning: A Probabilistic Perspective</a> by Kevin Murphy.</li>
+ 	<li><a href="http://www.amazon.co.uk/Machine-Learning-Algorithmic-Perspective-Recognition/dp/1420067184/ref=sr_1_18?s=books&ie=UTF8&qid=1404310763&sr=1-18&keywords=machine+learning">Machine Learning: An Algorithmic Perspective</a>  by Stephen Marshland.</li>
+</ul>
+Also, for some great advice on the practical application of machine learning methods as well as a detailed derivation of some common algorithms, I strongly recommend Andrew Ng's <a href="https://www.coursera.org/course/ml">Coursera course</a> .
+      </div>
+
+      <nav class="post-nav">
+        <a href="/blog/">← All Posts</a>
+      </nav>
+    </div>
+  </article>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-links">
+          <a href="https://github.com/DrAshBooth" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://twitter.com/DrAshBooth" target="_blank" rel="noopener">Twitter</a>
+          <a href="https://linkedin.com/in/ash-booth" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+        <p class="footer-copyright">
+          © 2026 Dr. Ash Booth
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Prism.js for syntax highlighting -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-core.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
+
+  <!-- Scripts -->
+  <script src="../../../../../js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="This post is the first in a series that will explore the forecasting of stock prices using machine learning (ML) methods.">
+  <title>Predicting Stock Prices with Machine Learning  - Part 1- Introduction | Dr. Ash Booth</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
+
+  <!-- Prism.js for syntax highlighting -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="../../../../../css/style.css">
+</head>
+<body>
+
+  <!-- Subtle page decoration lines -->
+  <div class="page-lines"></div>
+
+  <!-- Binary background -->
+  <div class="binary-bg" id="binaryBg"></div>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="container">
+      <a href="/" class="logo">DR. ASH BOOTH</a>
+
+      <nav class="nav">
+        <a href="/">Home</a>
+        <a href="/about/">About</a>
+        <a href="/blog/" class="active">Blog</a>
+        <a href="/publications/">Publications</a>
+        <a href="/contact/">Contact</a>
+      </nav>
+
+      <button class="menu-toggle" aria-label="Toggle menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Post Content -->
+  <article class="post section">
+    <div class="container">
+      <header class="post-header">
+        <p class="label">Algorithmic Trading</p>
+        <h1>Predicting Stock Prices with Machine Learning  - Part 1- Introduction</h1>
+        <p class="post-meta">November 04, 2014</p>
+      </header>
+
+      <div class="post-content">
+        This post is the first in a series that will explore the forecasting of stock prices using machine learning (ML) methods (for a quick intro to ML see <a title="What is machine learning? A simple introduction" href="/blog/2014/07/02/machine-learning/" target="_blank">my previous post</a>). If you've spent any reasonable amount of time with me then you'll know that <a href="http://wp.me/p2Skpp-2U" target="_blank">I tend not to talk too kindly of papers that attempt to forecast equity prices using machine learning.</a> However, here we are simply using equity price time-series as a great example of a non-stationary process.
+
+Price prediction or, more generally, models for generating alpha are not the best use of ML in the quantitative trading process. Far from it. At some point I'll dedicate a post solely to describing the architecture of a quantitative trading system but for now let's just say that portfolio optimisation, the mixture of prediction models and algorithmic execution are tasks better suited to ML.
+
+All the same, it is possible to forecast long term price movement with ML. This series of posts will be based on work for a paper that I published earlier this year called <a href="http://dx.doi.org/10.1016/j.eswa.2013.12.009" target="_blank">Automated trading with performance weighted random forests and seasonality</a> where I demonstrated the power of the online generation of ML models and suggested a novel and highly successful way to combine the predictions of multiple models.
+
+Before we get to the nitty-gritty of combining model outputs, we first need to cover some housekeeping essentials . Initially, we'll look at the input data and how we turn this into useful features for our model. Without data, we're nothing so this step is arguably our most important. Next we'll go on to look out how to measure the performance of our prediction systems including a number of important and all-too-often forgotten metrics for understanding the long term success (or not) of our model. Finally we'll get to the fun stuff and begin to train some ML models. We'll start simple and add layers of complexity with associated justifications along the way.
+
+I leave it at that for now. Below is a list of the posts to come and I'll hyperlink the items as I get them written:
+<ul>
+	<li>Part 2 - Data and features</li>
+	<li>Part 3 - Performance Metrics</li>
+	<li>Part 4 - Standard Methods</li>
+	<li>Part 5 - Ensemble Methods</li>
+	<li>Part 6 - Incorporating "online" performance weighting</li>
+	<li>Part 7 - Summary</li>
+</ul>
+      </div>
+
+      <nav class="post-nav">
+        <a href="/blog/">← All Posts</a>
+      </nav>
+    </div>
+  </article>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-links">
+          <a href="https://github.com/DrAshBooth" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://twitter.com/DrAshBooth" target="_blank" rel="noopener">Twitter</a>
+          <a href="https://linkedin.com/in/ash-booth" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+        <p class="footer-copyright">
+          © 2026 Dr. Ash Booth
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Prism.js for syntax highlighting -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-core.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
+
+  <!-- Scripts -->
+  <script src="../../../../../js/main.js"></script>
+</body>
+</html>

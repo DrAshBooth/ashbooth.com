@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="On telling people that I work on automated and algorithmic trading systems a common response tends to be...">
+  <title>The difference between automated, algorithmic and high-frequency trading | Dr. Ash Booth</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
+
+  <!-- Prism.js for syntax highlighting -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="../../../../../css/style.css">
+</head>
+<body>
+
+  <!-- Subtle page decoration lines -->
+  <div class="page-lines"></div>
+
+  <!-- Binary background -->
+  <div class="binary-bg" id="binaryBg"></div>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="container">
+      <a href="/" class="logo">DR. ASH BOOTH</a>
+
+      <nav class="nav">
+        <a href="/">Home</a>
+        <a href="/about/">About</a>
+        <a href="/blog/" class="active">Blog</a>
+        <a href="/publications/">Publications</a>
+        <a href="/contact/">Contact</a>
+      </nav>
+
+      <button class="menu-toggle" aria-label="Toggle menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Post Content -->
+  <article class="post section">
+    <div class="container">
+      <header class="post-header">
+        <p class="label">Algorithmic Trading</p>
+        <h1>The difference between automated, algorithmic and high-frequency trading</h1>
+        <p class="post-meta">November 16, 2012</p>
+      </header>
+
+      <div class="post-content">
+        On telling people that I work on automated and algorithmic trading systems a common response tends to be:
+
+"Oh, that high-frequency trading stuff?"
+
+And I guess that's because of the current (mostly negative) hype surrounding high-frequency trading. A truthful answer to their question is "sometimes but not always". In order to explain, let me quickly  review the process of trading (for the sake of brevity I will stick to the buy-side's point of view).
+
+<a href="/images/2012/11/buy_side_setup.png"><img class="aligncenter size-full wp-image-58" title="Trading on the buy-side" src="/images/2012/11/buy_side_setup.png" alt="" width="660" height="673" /></a>
+
+The diagram above shows the processing of an order from investment decision down to the execution of a trade. In this example, the process begins with an analyst's idea that leads to a decision to trade. The idea is assessed and approved by the portfolio manager who generates an instruction to buy or sell a certain quantity of asset 'abc'. The order is then passed on to a trader whose job it is to decide the best approach/broker to use.
+
+Direct-Market access (DMA) represents the client's ability to access brokers order routing infrastructure, allowing them to issue their orders almost directly to the exchanges. Sponsored access is a step up from DMA, these tend to be ultra low latency, direct connections to the market. In this situation, the client uses their own infrastructure but with the broker's trading identifier.  Sponsored access is (predominantly) used by clients exploiting high-frequency trading strategies.
+
+<em><strong>Algorithmic trading</strong></em> refers to trade execution strategies that are typically used by fund managers to buy or sell large amounts of assets. They aim to minimise the cost of these transactions under certain risk and timing constraints. Such systems follow preset rules in determining how to execute each order. People often think of these systems as buying low and selling high - making investment decisions - but this is not the case.  Algorithmic trading systems are offered by many brokers and simply execute the orders that they are given. Their job is to get a good price (as compared to various benchmarks) and minimise the impact of trading. This is done by slicing orders and dynamically reacting to market events.
+
+Of course there are algorithms that deal with investment decision making and this is where automated trading comes in.
+
+<em><strong>Automated</strong> <strong>trading</strong>,<strong> </strong></em>often confused with algorithmic trading, is the complete automation of the quantitative trading process. Thus, automated trading must encapsulate: quantitative modelling and indicator tracking to determine trade initiation and closeout; monitoring of portfolio risk; as well as algorithmic trading. This type of trading tends to be done by quantitative hedge funds that use propriety execution algorithms and trade via DMA or sponsored access.
+
+<em><strong>High-frequency trading </strong></em>(HFT)<em><strong> </strong></em>is a subset of automated trading. Here, opportunities are sought and taken advantage of on very small timescales from milliseconds up to hours. Some high-frequency strategies adopt a market maker type role, attempting to keep a relatively neutral position and proving liquidity (most of the time) while taking advantage of any price discrepancies. Other strategies invoke methods from time series analysis, machine learning and artificial intelligence to predict movements and isolate trends among the masses of data. Specifics of the strategy aside, for HFT, monitoring the overall inventory risk and incorporating this information into pricing/trading decisions is always vital.
+
+See, it's simple!!
+
+Just remember, algorithmic trading should have been called "algorithmic execution"; automated trading does what it says on the tin; and HFT is a specific type of ultra-fast automated trading.
+      </div>
+
+      <nav class="post-nav">
+        <a href="/blog/">← All Posts</a>
+      </nav>
+    </div>
+  </article>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-links">
+          <a href="https://github.com/DrAshBooth" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://twitter.com/DrAshBooth" target="_blank" rel="noopener">Twitter</a>
+          <a href="https://linkedin.com/in/ash-booth" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+        <p class="footer-copyright">
+          © 2026 Dr. Ash Booth
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Prism.js for syntax highlighting -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-core.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
+
+  <!-- Scripts -->
+  <script src="../../../../../js/main.js"></script>
+</body>
+</html>

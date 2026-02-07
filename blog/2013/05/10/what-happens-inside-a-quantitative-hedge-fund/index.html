@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="At the beginning of the investment process you have the quant strategists/researchers. These guys and girls tend to...">
+  <title>What happens inside a quantitative hedge fund? | Dr. Ash Booth</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
+
+  <!-- Prism.js for syntax highlighting -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="../../../../../css/style.css">
+</head>
+<body>
+
+  <!-- Subtle page decoration lines -->
+  <div class="page-lines"></div>
+
+  <!-- Binary background -->
+  <div class="binary-bg" id="binaryBg"></div>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="container">
+      <a href="/" class="logo">DR. ASH BOOTH</a>
+
+      <nav class="nav">
+        <a href="/">Home</a>
+        <a href="/about/">About</a>
+        <a href="/blog/" class="active">Blog</a>
+        <a href="/publications/">Publications</a>
+        <a href="/contact/">Contact</a>
+      </nav>
+
+      <button class="menu-toggle" aria-label="Toggle menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Post Content -->
+  <article class="post section">
+    <div class="container">
+      <header class="post-header">
+        <p class="label">Algorithmic Trading</p>
+        <h1>What happens inside a quantitative hedge fund?</h1>
+        <p class="post-meta">May 10, 2013</p>
+      </header>
+
+      <div class="post-content">
+        <p style="text-align: center;"><a href="/images/2013/05/25203725.jpg"><img class="size-full wp-image-214  aligncenter" title="quantitative hedge fund" src="/images/2013/05/25203725.jpg" alt="quantitative hedge fund" width="448" height="201" /></a></p>
+Those of us working in academia have a tendency to try and do everything ourselves, often reinventing the wheel in the process. That said, due to the inherent secrecy of the quantitative hedge fund industry, academic researchers in automated trading often do need to do everything themselves. That is: modelling, algorithm design, optimisation, programming, backtesting and simulation.
+
+But how does it work in a quantitative hedge fund? Well, from my (somewhat limited) experience with such funds I've found the following general structure to be fairly common.
+
+At the beginning of the investment process you have the quant strategists/researchers. These guys and girls tend to have a PhDs in maths or physics and have a very strong understanding of  probability theory and statistics. Their job is to generate models and ideas that systematically capture investment opportunities and to develop algorithms based on these ideas. These algorithms are usually backtested by the quants and/or a research team.
+
+Once an algorithm is deemed viable, it is passed on to the quant. developers. These developers are highly skilled (often PhD) programmers that focus on optimising the code for speed and robustness before passing it on to the programmers. The programmers' job lies in interfacing the code with the trading platform and connectivity with the exchanges.
+
+Next in line are the traders who work on unleashing the algorithms into the market at specific times  dependant on prevailing market conditions and instruction from the portfolio manger/s. In quantitative funds this can be quite a low touch job with traders simply launching and babysitting algorithms. However, there are often hundreds of algorithms running at once with traders in charge of allocating capital between them (according to some framework laid out by the portfolio managers).
+
+Naturally, this tends to be more of a circular process. Given that the traders are in direct contact with the markets, they will often will come up with trading ideas and will talk with the quants who will explore, refine and generate algorithms from the ideas as the process starts again.
+      </div>
+
+      <nav class="post-nav">
+        <a href="/blog/">← All Posts</a>
+      </nav>
+    </div>
+  </article>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-links">
+          <a href="https://github.com/DrAshBooth" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://twitter.com/DrAshBooth" target="_blank" rel="noopener">Twitter</a>
+          <a href="https://linkedin.com/in/ash-booth" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+        <p class="footer-copyright">
+          © 2026 Dr. Ash Booth
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Prism.js for syntax highlighting -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-core.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
+
+  <!-- Scripts -->
+  <script src="../../../../../js/main.js"></script>
+</body>
+</html>

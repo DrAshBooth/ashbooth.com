@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="An introduction to limit order books">
+  <title>Limit Order Books - An introduction | Dr. Ash Booth</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
+
+  <!-- Prism.js for syntax highlighting -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="../../../../../css/style.css">
+</head>
+<body>
+
+  <!-- Subtle page decoration lines -->
+  <div class="page-lines"></div>
+
+  <!-- Binary background -->
+  <div class="binary-bg" id="binaryBg"></div>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="container">
+      <a href="/" class="logo">DR. ASH BOOTH</a>
+
+      <nav class="nav">
+        <a href="/">Home</a>
+        <a href="/about/">About</a>
+        <a href="/blog/" class="active">Blog</a>
+        <a href="/publications/">Publications</a>
+        <a href="/contact/">Contact</a>
+      </nav>
+
+      <button class="menu-toggle" aria-label="Toggle menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Post Content -->
+  <article class="post section">
+    <div class="container">
+      <header class="post-header">
+        <p class="label">Uncategorized</p>
+        <h1>Limit Order Books - An introduction</h1>
+        <p class="post-meta">February 05, 2014</p>
+      </header>
+
+      <div class="post-content">
+        This is an extract from a draft version of my PhD thesis:
+
+"...For many years, the majority of the worlds financial markets have been driven by a style of auction, very similar to the basic process of haggling, known as the continuous double auction (CDA). In a CDA a seller may announce an offer or accept a bid at any time and a buyer may announce a bid or accept an offer at any time. This continuous and asynchronous process does away with any need for a centralised auctioneer, but does need a system for recording bids and offers and clearing trades. In modern financial markets, this function is performed by a uniform trading protocol known as the limit order book (LOB), whose universal adoption was a major factor in the transformation of financial exchanges.
+
+The most common type of order submitted to a LOB is the limit order - an instruction to buy or sell a given quantity of an asset, that species a limit (worst acceptable) price which cannot be surpassed. Upon receiving a limit order, the exchange's matching engine compares the order's price and quantity with opposing orders from the book. If there is is a book order that matches the incoming order then a trade is executed. The new order is termed aggressive (or marketable) because it initiated the trade, while the existing order from the book is deemed passive. If, on the other hand, the there are no matches for the incoming order it is placed in the book along with the other unmatched orders, waiting for an opposing aggressive order to arrive (or until it is cancelled). A visualisation of the structure and mechanism of a LOB is given in Figure 1.1.
+
+<a href="/images/2014/02/lob.png"><img class=" wp-image-269" src="/images/2014/02/lob.png" alt="limit order book" width="968" height="798" /></a> Figure 1.1: An illustration of LOB structure and dynamics.
+
+The details of oder matching vary across exchanges and assets classes. However, most modern equity markets operate using a price-time priority protocol. That is, the lowest offers and highest bids are considered first, while orders of the same price are differentiated by the time they arrive (with priority given to orders that arrive first). Thus, limit orders with identical prices form a first-in first-out (FIFO) queues.
+
+Most LOB-driven exchanges offer many more order types than the simple limit order. Another particularly common order type is the market order, which ensures a trade executes immediately at the best available price for a given quantity. As a result, market orders demand liquidity and risk uncertainty. Many more order types are available that allow control over whether an order may be partially filled, when an order should become active and how visible the order is. Such order types include: conditional orders, hybrid orders, iceberg orders, stop orders and pegged orders, but the intricacies of these order types are beyond the scope of this report.
+
+Traders interact with a screen-based LOB that summarises all of the "live" (outstanding)
+bid and offers that have not yet been cancelled or matched. The LOB has two sides: the
+ask book and the bid book. The ask book contains the prices of all outstanding asks, along with the quantity available at each price level, in ascending order. The bid book, on the other hand shows the corresponding information for bids but in descending order; this way traders see the "best" prices at the top of both books. A simplified example of what a trader may see when looking at a LOB is given below.
+
+<a href="/images/2014/02/lob_sim.png"><img class="size-medium wp-image-270" src="/images/2014/02/lob_sim-300x176.png" alt="lob_example" width="300" height="176" /></a> A simplified example of how a trader would view the LOB shown in Figure 1.1.
+
+The amount of information available about the LOB at any given time depends on the needs and resources of the traders. Usually the only information that is publicly available (in real time) is the last traded price or the mid-price (the point between the current best prices). Professional traders may chose to subscribe to receive information on the price and size for the best prices, along with the price and size of the last recorded transaction, of an asset of interest; this is known as "level 1" market data. The most informative information, "level 2" or "market depth" data, includes the complete contents of the book (except for certain types of hidden orders) but this comes at a premium. For individual subscribers, the current cost of receiving real time level 2 data for equities from just the New York Stock Exchange (NYSE) exchange is $5000/month.
+
+At first glance, the rules or limit order trading seem simple but trading in a LOB is a highly complex optimisation problem. Traders may submit buy and/or sell orders at different times, prices, quantities and - in today's highly fragmented markets - often to multiple order books. Order may also be modied or cancelled at any time. The complexity of LOB strategies presents significant challenges for those attempting to model, understand and predicts behaviours. Nonetheless, the well-dened framework and the vast volumes of data generated by the use of LOBs presents an exciting and value opportunity for computational modeling..."
+      </div>
+
+      <nav class="post-nav">
+        <a href="/blog/">← All Posts</a>
+      </nav>
+    </div>
+  </article>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-links">
+          <a href="https://github.com/DrAshBooth" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://twitter.com/DrAshBooth" target="_blank" rel="noopener">Twitter</a>
+          <a href="https://linkedin.com/in/ash-booth" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+        <p class="footer-copyright">
+          © 2026 Dr. Ash Booth
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Prism.js for syntax highlighting -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-core.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
+
+  <!-- Scripts -->
+  <script src="../../../../../js/main.js"></script>
+</body>
+</html>

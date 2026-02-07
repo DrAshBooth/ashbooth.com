@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Each time I save a tex file, latexmk automatically runs in the background and  updates the PDF, streamlining my latex workflow.">
+  <title>Streamlining your LaTex workflow with LaTexMK | Dr. Ash Booth</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
+
+  <!-- Prism.js for syntax highlighting -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="../../../../../css/style.css">
+</head>
+<body>
+
+  <!-- Subtle page decoration lines -->
+  <div class="page-lines"></div>
+
+  <!-- Binary background -->
+  <div class="binary-bg" id="binaryBg"></div>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="container">
+      <a href="/" class="logo">DR. ASH BOOTH</a>
+
+      <nav class="nav">
+        <a href="/">Home</a>
+        <a href="/about/">About</a>
+        <a href="/blog/" class="active">Blog</a>
+        <a href="/publications/">Publications</a>
+        <a href="/contact/">Contact</a>
+      </nav>
+
+      <button class="menu-toggle" aria-label="Toggle menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Post Content -->
+  <article class="post section">
+    <div class="container">
+      <header class="post-header">
+        <p class="label">Misc</p>
+        <h1>Streamlining your LaTex workflow with LaTexMK</h1>
+        <p class="post-meta">June 12, 2014</p>
+      </header>
+
+      <div class="post-content">
+        It's been a *long* time since I last wrote a post and that's mainly because I've been frantically writing my thesis.
+
+For scientific writing I'm a big fan of LaTex for a number of reasons: dealing with and formatting mathematical notation is a joy, the implicit handling of intra-document references and bibliography makes life a lot easier and the separation of content and formatting helps me better focus on my writing.
+
+That said, I do like to preview changes that I make and I've always found the workflow a little clunky. Having to save the tex file, head to the terminal and enter:
+
+<pre><code>
+pdflatex mytexfile
+bibtex mytexfile
+pdflatex mytexfile
+pdflatex mytexfile
+</code></pre>
+
+Before opening up a PDF viewer to take a look at the result. It's tedious but fear not, I've since grown tired and (like a good little computer scientist) managed to automate the process using a tool called <a href="http://www.phys.psu.edu/~collins/software/latexmk-jcc/">latexmk</a> to dramatically improve my latex workflow.
+<h3>Latexmk</h3>
+Effectively what latexmk does is watch your tex source file for changes and then run whatever it needs to in order to update your PDF automatically. Now, I simply open up a tex file and start latexmk in a Terminal window. Each time I save the source file, latexmk automatically runs in the background and  opens (or simply updates)  the PDF. This way, I never have to leave my tex editor nor manually run latex at all. I just save the file. On Mac OS X, I can even scroll through the PDF without removing focus from the tex editor.
+<h3>Getting set up</h3>
+I've explained how I set things up below but beware that this is specific to Mac OS X.
+<ul style="color: #333333;">
+	<li>Download and install <a style="color: #c00000;" href="http://www.phys.psu.edu/~collins/software/latexmk-jcc/">latexmk</a> (but be aware it may have been included with your Tex distribution - run 'which latexmk' in the terminal to check).</li>
+	<li>Next, create a latexmk config file in your home directory, ~/.latexmkrc, and add the following lines:
+
+<pre><code>
+$pdf_previewer = "open -a /Applications/Skim.app";
+$clean_ext = "paux lox pdfsync out";
+</code></pre>
+
+Obviously, you can use any <span class="caps">PDF</span> viewer but I strongly recommend skim.</li>
+</ul>
+<ul style="color: #333333;">
+	<li>If, like me,  you mostly use latexmk with pdf files, you can add the following to your ~/.bash_profile:
+
+<pre><code>
+alias latexmk='latexmk.pl -pdf -pvc'
+</code></pre>
+
+You can always run latexmk.pl with other options if you need to.</li>
+</ul>
+Once you're done, just 'cd' to the directory containing your latex source file, and run “mklatex myfile.tex”. Now you just leave it running while you work and it’ll take care of things automatically! Job done.
+      </div>
+
+      <nav class="post-nav">
+        <a href="/blog/">← All Posts</a>
+      </nav>
+    </div>
+  </article>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-links">
+          <a href="https://github.com/DrAshBooth" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://twitter.com/DrAshBooth" target="_blank" rel="noopener">Twitter</a>
+          <a href="https://linkedin.com/in/ash-booth" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+        <p class="footer-copyright">
+          © 2026 Dr. Ash Booth
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Prism.js for syntax highlighting -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-core.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
+
+  <!-- Scripts -->
+  <script src="../../../../../js/main.js"></script>
+</body>
+</html>
